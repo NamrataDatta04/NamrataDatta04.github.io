@@ -7,138 +7,185 @@
 <meta name="description" content="Namrata Datta, Data Analyst in Auckland, New Zealand. SQL, Python, Power BI, AWS, credit risk and analytics engineering. Master of Analytics, AUT.">
 <meta property="og:title" content="Namrata Datta · Data Analyst, Auckland">
 <meta property="og:description" content="Data analytics, analytics engineering and risk modelling. Master of Analytics (AUT). Eligible for a NZ Post-Study Work Visa.">
+<meta property="og:image" content="photo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: confident, precise, recruiter-friendly; an analyst's spec sheet, not a brochure.
-   IDEA: the person as a data model, a star schema with Namrata as the fact table.
-   PICTURE: a live-drawn star schema: fact_namrata in the centre, skill dimensions joined around it.
-   COLOUR and TYPE: cobalt #1240e0 strip, white, black, pale #eef2ff panels; Space Grotesk + Inter.
-   LAYOUT: cobalt title strip, hero with schema, a dense grid of exact project panels, timeline, contact. */
+/* VOICE: warm, confident, precise; a data person with colour and personality.
+   IDEA: a dashboard of one person, each skill area its own colour series, like a well-designed chart legend.
+   PICTURE: portrait framed by coloured data rings and floating KPI badges; a star schema of skills below.
+   COLOUR and TYPE: deep indigo ground, with teal, coral, amber and violet as four series colours; Space Grotesk + Inter.
+   LAYOUT: dark hero, KPI strip, about + schema, colour-coded project grid, timeline, credentials, coral-to-violet contact band. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5164,#a2aac0);
---pale:light-dark(#eef2ff,#121a33);--line:light-dark(#d5dcf0,#25305a);--co:light-dark(#1240e0,#5b7cff);
---co-ink:#fff;--card:light-dark(#fff,#0f1427);--acc:light-dark(#e4002b,#ff5a73)}
+--bg:light-dark(#fbfaff,#0b0a1f);--ink:light-dark(#151331,#eeecff);--mute:light-dark(#555274,#b0acd0);
+--card:light-dark(#ffffff,#15132e);--line:light-dark(#e4e1f5,#2a2752);--soft:light-dark(#f2f0ff,#121029);
+--indigo:#1d1a4f;--teal:#0fb5a4;--coral:#ff6b57;--amber:#f5b301;--violet:#7b5cff;
+--teal-t:light-dark(#0b8478,#3fd9c8);--coral-t:light-dark(#d9432f,#ff8a79);--amber-t:light-dark(#9a6c00,#ffcc3d);--violet-t:light-dark(#5a3be0,#a993ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
 h3{font-size:19px}
-a{color:var(--co)}
+a{color:var(--violet-t)}
 .wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.lead{color:var(--mute);max-width:66ch;margin:0 0 28px}
-/* top strip */
-.strip{position:sticky;top:0;z-index:10;background:var(--co);color:var(--co-ink)}
-.strip .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
-.brand{font:700 18px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
-.nav{display:flex;gap:4px;overflow-x:auto}
-.nav a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:6px;font-size:15px;white-space:nowrap;flex:none}
-.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.lead{color:var(--mute);max-width:66ch;margin:0 0 28px;font-size:17px}
+.dots{display:inline-flex;gap:5px;margin-bottom:14px}.dots i{width:10px;height:10px;border-radius:50%}
+.dots i:nth-child(1){background:var(--teal)}.dots i:nth-child(2){background:var(--coral)}.dots i:nth-child(3){background:var(--amber)}.dots i:nth-child(4){background:var(--violet)}
+/* nav */
+.strip{position:sticky;top:0;z-index:10;background:rgba(29,26,79,.92);backdrop-filter:blur(10px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.strip .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--teal)}
+.nav{display:flex;gap:2px;overflow-x:auto}
+.nav a{color:#fff;text-decoration:none;padding:9px 11px;border-radius:8px;font-size:15px;white-space:nowrap;flex:none}
+.nav a:hover,.nav a:focus-visible{background:rgba(255,255,255,.14);outline:none}
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
-.kia{font-weight:600;color:var(--co);margin:0 0 10px}
-.hero h1{font-size:clamp(40px,5.4vw,64px);margin-bottom:14px}
-.role{font:600 clamp(18px,2vw,22px)/1.3 "Space Grotesk",sans-serif;margin:0 0 16px}
-.hero p.sum{color:var(--mute);margin:0 0 20px;max-width:56ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
-.tags li{background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
-.tags li.ok{border-color:var(--co);color:var(--co);font-weight:600}
+.hero{background:var(--indigo);color:#fff;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.hero::before{width:520px;height:520px;background:var(--violet);top:-180px;right:-120px}
+.hero::after{width:420px;height:420px;background:var(--teal);bottom:-220px;left:-140px;opacity:.4}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.kia{font-weight:600;color:var(--amber);margin:0 0 10px;font-size:18px}
+.hero h1{font-size:clamp(44px,6.2vw,76px);margin-bottom:16px;letter-spacing:-.01em}
+.hero h1 span{background:linear-gradient(90deg,#5ff0df,#ffb4a8 55%,#ffd75e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:600 clamp(18px,2vw,23px)/1.35 "Space Grotesk",sans-serif;margin:0 0 16px;color:#fff}
+.hero p.sum{color:rgba(255,255,255,.82);margin:0 0 22px;max-width:56ch;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.tags li{border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.tags li:nth-child(1){background:rgba(15,181,164,.18);color:#6ff3e4;border:1px solid rgba(15,181,164,.5)}
+.tags li:nth-child(2){background:rgba(245,179,1,.16);color:#ffd75e;border:1px solid rgba(245,179,1,.5)}
+.tags li:nth-child(3){background:rgba(255,107,87,.16);color:#ffb0a5;border:1px solid rgba(255,107,87,.5)}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--co);color:var(--co);background:transparent;font-size:15px}
-.btn.pri{background:var(--co);color:#fff}
-.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.fig{position:relative;min-height:400px;background:var(--pale);border:1px solid var(--line);border-radius:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;border:2px solid rgba(255,255,255,.35);color:#fff;background:transparent;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(90deg,var(--coral),#ff8f4d);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(255,107,87,.35)}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.photo{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:4/4.6}
+.ring{position:absolute;inset:0;border-radius:44% 56% 52% 48% / 50% 44% 56% 50%;background:conic-gradient(from 200deg,var(--teal),var(--violet),var(--coral),var(--amber),var(--teal));animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo img{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;object-position:50% 20%;border-radius:42% 58% 50% 50% / 48% 46% 54% 52%;border:6px solid var(--indigo)}
+.badge{position:absolute;background:#fff;color:#151331;border-radius:14px;padding:10px 14px;box-shadow:0 14px 34px rgba(0,0,0,.28);font-size:13px;line-height:1.25;white-space:nowrap}
+.badge b{display:block;font:700 20px "Space Grotesk",sans-serif}
+.b1{left:-6%;top:12%}.b1 b{color:#0b8478}
+.b2{right:-8%;top:46%}.b2 b{color:#d9432f}
+.b3{left:4%;bottom:2%}.b3 b{color:#5a3be0}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-44px;position:relative;z-index:2}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;box-shadow:0 10px 30px rgba(29,26,79,.08)}
+.stat b{display:block;font:700 clamp(30px,3.4vw,42px)/1 "Space Grotesk",sans-serif;white-space:nowrap}
+.stat:nth-child(1) b{color:var(--teal-t)}.stat:nth-child(2) b{color:var(--coral-t)}.stat:nth-child(3) b{color:var(--amber-t)}.stat:nth-child(4) b{color:var(--violet-t)}
+.stat span{display:block;color:var(--mute);font-size:15px;margin-top:8px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about p{color:var(--mute);font-size:17px;margin:0 0 14px}
+.about p strong{color:var(--ink)}
+.fig{position:relative;min-height:400px;background:var(--soft);border:1px solid var(--line);border-radius:20px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .figcap{font-size:13px;color:var(--mute);margin:8px 2px 0}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ink)}
-.stat{padding:22px 18px 6px 0}
-.stat b{display:block;font:700 clamp(32px,4vw,46px)/1 "Space Grotesk",sans-serif;color:var(--co);white-space:nowrap}
-.stat span{display:block;color:var(--mute);font-size:15px;margin-top:8px;max-width:26ch}
 /* projects */
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.tint{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:12px}
-.card .cat{font-size:13px;color:var(--co);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(29,26,79,.12)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;color:var(--t);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .card p{margin:0;color:var(--mute);font-size:15px}
 .mets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0}
-.met{background:var(--pale);border-radius:8px;padding:10px 12px}
-.met b{display:block;font:700 20px/1.1 "Space Grotesk",sans-serif}
+.met{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.met b{display:block;font:700 20px/1.1 "Space Grotesk",sans-serif;color:var(--t)}
 .met span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:3px}
 .tech{font-size:13px;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:4px}
-.links a{font-weight:600;font-size:15px}
-.feat{border:2px solid var(--co)}
-/* experience */
-.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--co)}
-.tl li{position:relative;padding:0 0 30px 26px}
-.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--co)}
-.when{font-size:14px;color:var(--mute);font-weight:500}
-.tl h3{margin:2px 0 2px}.org{font-weight:600;margin:0 0 8px}
-.tl ul{margin:0;padding-left:18px;color:var(--mute)}.tl ul li{padding:0 0 4px;border:0}.tl ul li::before{display:none}
+.links a{font-weight:600;font-size:15px;color:var(--t)}
+.star{font-size:12.5px;font-weight:700;color:#151331;background:var(--amber);border-radius:999px;padding:3px 10px}
+/* timeline */
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl>li{position:relative;padding:0 0 30px 30px;border-left:3px solid var(--line)}
+.tl>li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--c)}
+.tl>li:nth-child(1){--c:var(--teal)}.tl>li:nth-child(2){--c:var(--coral)}.tl>li:nth-child(3){--c:var(--amber)}.tl>li:nth-child(4){--c:var(--violet)}
+.when{font-size:14px;color:var(--mute);font-weight:600}
+.tl h3{margin:2px 0}.org{font-weight:600;margin:0 0 8px;color:var(--mute)}
+.tl ul{margin:0;padding-left:18px;color:var(--mute)}.tl ul li{padding-bottom:4px}
 /* skills */
 .skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
-.sk{border-top:3px solid var(--ink);padding-top:12px}
-.sk p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
-.plain{margin:0;padding-left:18px}.plain li{margin-bottom:8px}
-.pale{background:var(--pale)}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sk h3{display:flex;align-items:center;gap:10px}
+.sk h3 i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none}
+.sk p{margin:8px 0 0;color:var(--mute);font-size:15px}
+/* credentials */
+.creds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.cred{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
+.cred:hover,.cred:focus-visible{transform:translateY(-3px);border-color:var(--c);outline:none}
+.cred .is{font-size:13px;font-weight:700;color:var(--t)}
+.cred h3{font-size:17px;line-height:1.25}
+.cred .go{margin-top:auto;padding-top:6px;font-weight:600;font-size:14px;color:var(--t)}
+.edu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-bottom:40px}
+.edu .sk p{margin-top:4px}
 /* contact */
-.contact{background:var(--co);color:#fff}
-.contact h2{color:#fff}.contact p{color:rgba(255,255,255,.88);max-width:60ch}
-.contact .btn{border-color:#fff;color:#fff}.contact .btn.pri{background:#fff;color:#1240e0}
-.mail{font:600 clamp(18px,2.4vw,24px) "Space Grotesk",sans-serif;color:#fff;overflow-wrap:anywhere}
-footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.fig{min-height:320px}.nav{width:100%}.brand{width:100%}}
+.contact{background:linear-gradient(120deg,#ff6b57 0%,#c2479a 45%,#6a4cff 100%);color:#fff}
+.cgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.cgrid img{width:clamp(110px,14vw,160px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 18%;border:5px solid rgba(255,255,255,.85)}
+.contact h2{color:#fff}.contact p{color:rgba(255,255,255,.92);max-width:62ch;margin:0 0 14px}
+.mail{font:600 clamp(18px,2.4vw,26px) "Space Grotesk",sans-serif;color:#fff;overflow-wrap:anywhere}
+.contact .btn.pri{background:#fff;color:#c2479a;box-shadow:none}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+@media(max-width:900px){.hgrid,.about,.two{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{width:min(84%,340px);order:-1}}
+@media(max-width:600px){.fig{min-height:320px}.brand{width:100%}.nav{width:100%}.cgrid{grid-template-columns:minmax(0,1fr)}.b2{right:-4%}.b1{left:-4%}.stat{padding:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="strip">
   <div class="wrap">
-    <a class="brand" href="#top">Namrata Datta</a>
+    <a class="brand" href="#top"><img src="photo.jpg" alt="">Namrata Datta</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-<section class="band">
-  <div class="wrap hero">
+<section class="band hero" style="padding-bottom:clamp(80px,9vw,120px)">
+  <div class="wrap hgrid">
     <div>
       <p class="kia">Kia ora, I'm</p>
-      <h1>Namrata Datta</h1>
+      <h1><span>Namrata Datta</span></h1>
       <p class="role">Data Analyst · Analytics Engineering · Risk &amp; AI</p>
       <p class="sum">Master of Analytics student at AUT with 3+ years of industry experience, including 2+ years at Alibaba Group (Daraz). I turn messy data into tested models, clear dashboards and decisions people can act on, in SQL, Python, Power BI and AWS.</p>
       <ul class="tags">
-        <li class="ok">Based in Auckland</li>
-        <li class="ok">Eligible for NZ Post-Study Work Visa</li>
+        <li>Based in Auckland</li>
+        <li>Eligible for NZ Post-Study Work Visa</li>
         <li>Graduating May 2027</li>
       </ul>
       <div class="btns">
         <a class="btn pri" href="#contact">Get in touch</a>
-        <a class="btn" href="https://www.linkedin.com/in/namrata-datta-9503431b4/" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/NamrataDatta04" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/namrata-datta-9503431b4/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/NamrataDatta04" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
         <a class="btn" id="cvbtn" href="Namrata_Datta_CV.pdf" target="_blank" rel="noopener" hidden>Download CV</a>
       </div>
     </div>
-    <div>
-      <div class="fig" id="schema" role="img" aria-label="A star schema with Namrata as the fact table, joined to six skill dimensions: SQL, Python, BI and visualisation, cloud and data engineering, risk and finance, and machine learning."><svg></svg></div>
-      <p class="figcap">My profile, modelled the way I'd model your data: one fact table, six conformed dimensions.</p>
+    <div class="photo">
+      <div class="ring" aria-hidden="true"></div>
+      <img src="photo.jpg" alt="Portrait of Namrata Datta" width="640" height="735">
+      <div class="badge b1"><b>Gini 0.87</b>credit-risk scorecard</div>
+      <div class="badge b2"><b>$3.0M</b>sales error found</div>
+      <div class="badge b3"><b>AWS winner</b>AI mentorship 2026</div>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<section class="band" style="padding-top:0;padding-bottom:0">
   <div class="wrap stats">
     <div class="stat"><b>3+ yrs</b><span>industry experience in analytics, conversational AI and ML</span></div>
     <div class="stat"><b>US$30k+</b><span>revenue in one week from an NLP shopping assistant I built at Daraz</span></div>
@@ -147,10 +194,27 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
   </div>
 </section>
 
-<section class="band pale" id="projects">
+<section class="band" id="about">
+  <div class="wrap about">
+    <div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2>Analyst first, engineer when the data needs it</h2>
+      <p>At <strong>Alibaba Group (Daraz)</strong> I analysed large-scale customer interaction data, built KPI dashboards and automated the end-to-end financial claims process, so manual claims handling could stop.</p>
+      <p>At <strong>AUT</strong> I've built a dbt + Snowflake warehouse, an IFRS 9 credit-risk model with RBNZ-style stress tests and an award-winning AI analytics platform on AWS. Each one answers a question a New Zealand organisation would actually ask.</p>
+      <p>I'm looking for <strong>graduate and analyst roles</strong> in data analytics, BI, analytics engineering and risk, in banking, government or commercial teams.</p>
+    </div>
+    <div>
+      <div class="fig" id="schema" role="img" aria-label="A star schema with Namrata as the fact table, joined to six skill dimensions: SQL, Python, BI and visualisation, cloud and data engineering, risk and finance, and machine learning."><svg></svg></div>
+      <p class="figcap">My profile, modelled the way I'd model your data: one fact table, six conformed dimensions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band tint" id="projects">
   <div class="wrap">
-    <h2>Projects with New Zealand business problems</h2>
-    <p class="lead">Each one starts with a question a NZ organisation would actually ask, and ends with a number and a recommendation. Code, tests and write-ups are on GitHub.</p>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h2>Projects built around New Zealand business problems</h2>
+    <p class="lead">Each one starts with a real question and ends with a number and a recommendation. The code, tests and write-ups are on GitHub.</p>
     <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -159,6 +223,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
 <section class="band" id="experience">
   <div class="wrap two">
     <div>
+      <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <h2>Experience</h2>
       <p class="lead">From customer-interaction analytics at one of South Asia's largest e-commerce platforms to teaching data analysis at AUT.</p>
     </div>
@@ -166,60 +231,52 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--mute)}
   </div>
 </section>
 
-<section class="band pale" id="skills">
+<section class="band tint" id="skills">
   <div class="wrap">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <h2>Skills</h2>
-    <p class="lead">Tools I have used on real data, in work or in the projects above.</p>
+    <p class="lead">Tools I've used on real data, at work or in the projects above.</p>
     <div class="skills" id="sk"></div>
   </div>
 </section>
 
-<section class="band" id="education">
-  <div class="wrap two">
-    <div>
-      <h2>Education</h2>
-      <h3 style="margin-top:14px">Master of Analytics</h3>
-      <p class="org">Auckland University of Technology · 2026 to May 2027</p>
-      <p style="color:var(--mute);margin-top:0">Papers include Advanced Financial Modelling, Data Warehousing &amp; Big Data, Data Mining, Advanced Topics in Analytics, Optimisation, Mathematical Modelling &amp; Simulation and Artificial Intelligence. AWS Academy cloud training.</p>
-      <h3 style="margin-top:22px">BSc Computer Science &amp; Engineering</h3>
-      <p class="org">Canadian University of Bangladesh · 2018 to 2023</p>
-      <p style="color:var(--mute);margin-top:0">CGPA 4.00 / 4.00 · Merit-Based Scholarship</p>
+<section class="band" id="credentials">
+  <div class="wrap">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h2>Education &amp; credentials</h2>
+    <p class="lead">Click any certificate or publication to verify it.</p>
+    <div class="edu">
+      <div class="sk" style="--c:var(--teal)"><h3><i></i>Master of Analytics</h3><p><strong>Auckland University of Technology</strong> · 2026 to May 2027</p><p>Advanced Financial Modelling, Data Warehousing &amp; Big Data, Data Mining, Advanced Topics in Analytics, Optimisation, Mathematical Modelling &amp; Simulation, Artificial Intelligence. AWS Academy cloud training.</p></div>
+      <div class="sk" style="--c:var(--violet)"><h3><i></i>BSc Computer Science &amp; Engineering</h3><p><strong>Canadian University of Bangladesh</strong> · 2018 to 2023</p><p>CGPA 4.00 / 4.00 · Merit-Based Scholarship recipient.</p></div>
     </div>
-    <div>
-      <h2>Certificates &amp; publications</h2>
-      <ul class="plain" style="margin-top:14px">
-        <li>Google Advanced Data Analytics Professional Certificate</li>
-        <li>Google Business Intelligence Professional Certificate</li>
-        <li>Data Science with Python (EDUCBA)</li>
-        <li>Global Nominee, NASA Space Apps Challenge 2021 (AI detection of marine plastic)</li>
-        <li><a href="https://doi.org/10.1201/9781003641544-46" target="_blank" rel="noopener">Customer Lifetime Value prediction using machine learning and its impact on FinTech</a>, CRC Press</li>
-        <li><a href="https://doi.org/10.1007/978-981-97-7603-0_25" target="_blank" rel="noopener">MedBot: an IoT-based real-time healthcare monitoring and telemedicine system</a>, Springer Nature</li>
-      </ul>
-      <h3 style="margin-top:22px">Community</h3>
-      <p style="color:var(--mute);margin-top:6px">Volunteer with New Zealand Red Cross (retail) and the World Press Photo Exhibition, Auckland (front of house), 2026.</p>
-    </div>
+    <div class="creds" id="creds"></div>
   </div>
 </section>
 
 <section class="band contact" id="contact">
-  <div class="wrap">
-    <h2>Hiring for a data or analyst role?</h2>
-    <p>I'm looking for graduate and analyst roles in data analytics, BI, analytics engineering and risk, across banking, government and commercial teams in New Zealand. I'd be glad to talk.</p>
-    <p class="mail">namratadatta.off@gmail.com</p>
-    <div class="btns">
-      <a class="btn pri" href="mailto:namratadatta.off@gmail.com">Email me</a>
-      <button class="btn" type="button" id="copy">Copy email</button>
-      <a class="btn" href="https://www.linkedin.com/in/namrata-datta-9503431b4/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://github.com/NamrataDatta04" target="_blank" rel="noopener">GitHub</a>
+  <div class="wrap cgrid">
+    <img src="photo.jpg" alt="">
+    <div>
+      <h2>Hiring for a data or analyst role?</h2>
+      <p>I'd love to hear about your team and the problems your data could solve. I'm in Auckland, eligible for a Post-Study Work Visa, and happy to chat any time.</p>
+      <p class="mail">namratadatta.off@gmail.com</p>
+      <div class="btns">
+        <a class="btn pri" href="mailto:namratadatta.off@gmail.com">Email me</a>
+        <button class="btn" type="button" id="copy">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/namrata-datta-9503431b4/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/NamrataDatta04" target="_blank" rel="noopener">GitHub</a>
+      </div>
     </div>
   </div>
 </section>
 </main>
-<footer><div class="wrap">© 2026 Namrata Datta · Auckland, New Zealand. Project companies such as Kererū Hardware and Tōtara Bank are fictional, and their datasets are synthetic.</div></footer>
+<footer><div class="wrap">© 2026 Namrata Datta · Auckland, New Zealand. Project companies such as Kererū Hardware and Tōtara Bank are fictional, and their datasets are synthetic. Volunteer with New Zealand Red Cross and the World Press Photo Exhibition, Auckland.</div></footer>
 
 <script>
 {
 const G='https://github.com/NamrataDatta04/';
+const COL={'Analytics & BI':['--teal','--teal-t'],'Data engineering':['--violet','--violet-t'],'Risk & finance':['--coral','--coral-t'],'ML & AI':['--amber','--amber-t']};
+const cv=c=>`--c:var(${COL[c][0]});--t:var(${COL[c][1]})`;
 const P=[
 {t:'NZ retail data warehouse',c:['Data engineering','Analytics & BI'],f:1,
  d:'Twelve co-operative hardware stores, twelve ways of reporting sales. A dbt + SQL star schema that cleans GST, refunds and duplicates into one tested version of the truth, on DuckDB and Snowflake (loading from Azure Blob) with a Power BI report.',
@@ -229,10 +286,18 @@ const P=[
  d:'The credit-risk toolkit of a NZ retail bank: a PD scorecard, IFRS 9 expected credit loss across weighted scenarios, RBNZ-style rate stress tests and an LVR/DTI lending-mix optimiser.',
  m:[['0.87','Gini on test (0.89 out-of-time)'],['NZ$32.7m','ECL provision, base case'],['+87%','ECL in severe recession'],['34','dbt models and tests']],
  x:'Python · logistic regression · dbt · DuckDB · FastAPI · Docker · Power BI · SAS',r:'nz-mortgage-credit-risk-ecl'},
+{t:'HR analytics platform on AWS',c:['ML & AI','Data engineering'],f:1,
+ d:'Winner of the AUT × AWS AI Innovation Mentorship Program. A live payroll dashboard plus a RAG chatbot giving cited answers, with three-way routing between exact SQL, text-to-SQL and knowledge-base retrieval, and role-based PII masking.',
+ m:[['Winner','AUT × AWS program, 2026'],['4–5×','faster after fixing a concurrency bug'],['3-way','AI query routing'],['RBAC','salary data masked by role']],
+ x:'Amazon Bedrock · Knowledge Bases · Aurora PostgreSQL · RAG · text-to-SQL'},
 {t:'Equity volatility & VaR backtesting',c:['Risk & finance'],
  d:'Four Value-at-Risk models on 20 years of NASDAQ and 7 of Tesla. GARCH(1,1)-t written from scratch, then backtested with Kupiec, Christoffersen and the Basel traffic light.',
  m:[['0%','days in Basel red zone (GARCH-t)'],['21.5%','red-zone days for the normal model'],['0.99×','ES accuracy on breach days'],['4,030','out-of-sample days tested']],
  x:'Python · GARCH · SAS AUTOREG · statistical testing',r:'equity-volatility-var-models'},
+{t:'NZ import shipping optimiser',c:['Analytics & BI'],
+ d:'A month of Asia-to-NZ imports as a mixed-integer programme: which sailings, which containers, direct or via a Singapore hub. A Python rebuild of an AUT case study for a real NZ importer.',
+ m:[['35%','monthly logistics cost saved'],['~$10.7k','saved a month via the hub'],['17×','rates matter more than storage'],['±10%','rate shocks stress-tested']],
+ x:'Python · PuLP · HiGHS · SAS OPTMODEL',r:'nz-import-shipping-optimiser'},
 {t:'Options hedging engine',c:['Risk & finance'],
  d:'Black-Scholes pricing and Greeks, then a backtest of which hedging policy actually removes risk on a written AAPL call, including overnight gap and volatility-jump stress.',
  m:[['−84%','daily P&L volatility, delta hedge'],['−95%','with delta + gamma hedge'],['+$3,815','theta earned vs −$3,980 gamma'],['10 yr','rolling study']],
@@ -241,14 +306,6 @@ const P=[
  d:'Vasicek and CIR interest-rate scenarios for a KiwiSaver-style bond fund, calibrated by maximum likelihood and turned into 1-year VaR and Expected Shortfall.',
  m:[['NZ$6.5m','99% 1-yr VaR on NZ$100m (CIR)'],['10–11%','variance bias found in Euler steps'],['AIC','CIR beats Vasicek on 50 yrs of data'],['300','simulated histories for bias check']],
  x:'Python · SAS IML · maximum likelihood',r:'short-rate-scenario-generator'},
-{t:'NZ import shipping optimiser',c:['Analytics & BI'],
- d:'A month of Asia-to-NZ imports as a mixed-integer programme: which sailings, which containers, direct or via a Singapore hub. Python re-build of an AUT case study for a real NZ importer.',
- m:[['35%','monthly logistics cost saved'],['~$10.7k','saved a month via the hub'],['17×','rates matter more than storage'],['±10%','rate shocks stress-tested']],
- x:'Python · PuLP · HiGHS · SAS OPTMODEL',r:'nz-import-shipping-optimiser'},
-{t:'HR analytics platform on AWS',c:['ML & AI','Data engineering'],f:1,
- d:'Winner of the AUT × AWS AI Innovation Mentorship Program. A live payroll dashboard plus a RAG chatbot giving cited answers, with three-way routing between exact SQL, text-to-SQL and knowledge-base retrieval, and role-based PII masking.',
- m:[['Winner','AUT × AWS program, 2026'],['4–5×','faster after fixing a concurrency bug'],['3-way','AI query routing'],['RBAC','salary data masked by role']],
- x:'Amazon Bedrock · Knowledge Bases · Aurora PostgreSQL · RAG · text-to-SQL'},
 {t:'Bag or background? Image classification',c:['ML & AI'],
  d:'Telling plastic bags from jellyfish underwater. Shows that 89–98% F1 scores hide a background shortcut and data leakage, then repairs most of it. Includes an in-browser demo.',
  m:[['0.30→0.83','worst-group accuracy after fix'],['0.97','best model (DINOv2 probe)'],['369/979','unique photos in a popular dataset'],['35/41','networks significantly improved']],
@@ -272,17 +329,17 @@ const CATS=['All','Analytics & BI','Data engineering','Risk & finance','ML & AI'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let cur='All';
 const grid=document.getElementById('grid'),fl=document.getElementById('filters');
-function renderF(){fl.innerHTML=CATS.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderF(){fl.innerHTML=CATS.map(c=>`<button class="chip" type="button" aria-pressed="${c===cur}" data-c="${esc(c)}" style="${c==='All'?'':'--c:var('+COL[c][0]+')'}">${c==='All'?'':'<i></i>'}${esc(c)}</button>`).join('')}
 function renderP(){
   const list=P.filter(p=>cur==='All'||p.c.includes(cur));
   grid.innerHTML=list.map(p=>{
-    const links=[];
+    const k=cur!=='All'?cur:p.c[0],links=[];
     if(p.r)links.push(`<a href="${G+p.r}" target="_blank" rel="noopener">Code &amp; write-up →</a>`);
     if(p.url)links.push(`<a href="${p.url}" target="_blank" rel="noopener">Project repo →</a>`);
     if(p.demo)links.push(`<a href="${p.demo}" target="_blank" rel="noopener">Live demo →</a>`);
     if(p.multi)p.multi.forEach(([l,r])=>links.push(`<a href="${G+r}" target="_blank" rel="noopener">${esc(l)} →</a>`));
-    return `<article class="card${p.f&&cur==='All'?' feat':''}">
-      <div class="cat">${esc(p.c.join(' · '))}</div>
+    return `<article class="card" style="${cv(k)}">
+      <div class="pills">${p.f?'<span class="star">Featured</span>':''}${p.c.map(c=>`<span class="pill" style="${cv(c)}">${esc(c)}</span>`).join('')}</div>
       <h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>
       ${p.m.length?`<div class="mets">${p.m.map(([b,s])=>`<div class="met"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>`:''}
       <div class="tech">${esc(p.x)}</div>
@@ -300,47 +357,58 @@ const E=[
 ];
 document.getElementById('tl').innerHTML=E.map(([w,r,o,b])=>`<li><div class="when">${esc(w)}</div><h3>${esc(r)}</h3><p class="org">${esc(o)}</p><ul>${b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></li>`).join('');
 
+const SC=['--teal','--violet','--coral','--amber'];
 const S=[
 ['SQL & databases','Oracle, PostgreSQL (Aurora), Snowflake, DuckDB, HiveQL; window functions, ROLLUP, materialised views'],
-['Python & statistics','Pandas, NumPy, scikit-learn, PySpark, R, SAS, MATLAB; regression, time series, Bayesian methods, Monte Carlo'],
-['BI & visualisation','Power BI, Tableau, Excel; KPI dashboards and data storytelling for non-technical audiences'],
 ['Data engineering','dbt, dimensional modelling (star schema, fact constellation), ETL/ELT, data quality tests, CI with GitHub Actions'],
-['Cloud & big data','AWS (Bedrock, Aurora, EMR, S3), Azure Blob Storage, Apache Hive, Hadoop MapReduce, Databricks (coursework)'],
 ['Risk & finance','PD scorecards, IFRS 9 ECL, stress testing, VaR/ES backtesting, options Greeks and hedging, AML typologies'],
 ['ML & AI','NLP, LLMs, RAG, text-to-SQL, intent classification, computer vision, class imbalance, leakage-free validation'],
+['BI & visualisation','Power BI, Tableau, Excel; KPI dashboards and data storytelling for non-technical audiences'],
+['Cloud & big data','AWS (Bedrock, Aurora, EMR, S3), Azure Blob Storage, Apache Hive, Hadoop MapReduce, Databricks (coursework)'],
+['Python & statistics','Pandas, NumPy, scikit-learn, PySpark, R, SAS, MATLAB; regression, time series, Bayesian methods, Monte Carlo'],
 ['Ways of working','Stakeholder communication, UAT, Agile, Git/GitHub, role-based access control, clear write-ups']
 ];
-document.getElementById('sk').innerHTML=S.map(([h,p])=>`<div class="sk"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+document.getElementById('sk').innerHTML=S.map(([h,p],i)=>`<div class="sk" style="--c:var(${SC[i%4]})"><h3><i></i>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+const C=[
+['Google · Coursera','Google Advanced Data Analytics Professional Certificate','https://www.coursera.org/account/accomplishments/specialization/LUAAUBR5GD8W','View credential','--teal'],
+['Google · Coursera','Google Business Intelligence Professional Certificate','https://www.coursera.org/account/accomplishments/specialization/G9L6UEM5MLZM','View credential','--teal'],
+['EDUCBA','Data Science with Python','https://www.educba.com/certificate/?c=7W32HLE1D','View credential','--violet'],
+['NASA Space Apps Challenge 2021','Global Nominee: AI detection of marine plastic debris','https://2021.spaceappschallenge.org/challenges/statements/leveraging-aiml-for-plastic-marine-debris/teams/cub-lubdhok/project/','View project','--amber'],
+['CRC Press (Taylor & Francis)','Customer Lifetime Value prediction using machine learning and its impact on FinTech','https://doi.org/10.1201/9781003641544-46','Read paper','--coral'],
+['Springer Nature','MedBot: an IoT-based real-time healthcare monitoring and telemedicine system','https://doi.org/10.1007/978-981-97-7603-0_25','Read paper','--coral']
+];
+const T={'--teal':'--teal-t','--violet':'--violet-t','--amber':'--amber-t','--coral':'--coral-t'};
+document.getElementById('creds').innerHTML=C.map(([is,h,u,g,c])=>`<a class="cred" href="${u}" target="_blank" rel="noopener" style="--c:var(${c});--t:var(${T[c]})"><span class="is">${esc(is)}</span><h3>${esc(h)}</h3><span class="go">${g} →</span></a>`).join('');
 
 /* star schema */
 const fig=document.getElementById('schema'),svg=fig.querySelector('svg');
-const DIMS=[['dim_sql','Oracle · Postgres','Snowflake'],['dim_python','Pandas · sklearn','PySpark · R · SAS'],['dim_bi','Power BI','Tableau · Excel'],['dim_cloud','AWS · Azure','dbt · Hive'],['dim_risk','IFRS 9 · VaR','credit · AML'],['dim_ml','NLP · RAG','vision · LLMs']];
+const DIMS=[['dim_sql','Oracle · Postgres','Snowflake','#0fb5a4'],['dim_python','Pandas · sklearn','PySpark · R · SAS','#7b5cff'],['dim_bi','Power BI','Tableau · Excel','#0fb5a4'],['dim_cloud','AWS · Azure','dbt · Hive','#7b5cff'],['dim_risk','IFRS 9 · VaR','credit · AML','#ff6b57'],['dim_ml','NLP · RAG','vision · LLMs','#e0a200']];
 const FACT=[['experience_yrs','3+'],['revenue_usd','30k+'],['cgpa','4.00'],['papers','2']];
+const F='Space Grotesk, Inter, sans-serif';
 const draw=()=>{
   const W=fig.clientWidth,H=fig.clientHeight,sm=W<520;
   const fw=sm?150:200,fh=sm?120:150,cx=W/2,cy=H/2;
   const dw=sm?(W-24)/2-10:150,dh=sm?48:62;
-  const rx=sm?0:W/2-dw/2-18, ry=H/2-dh/2-16;
-  const pos=sm
-    ?[[12,12],[W-12-dw,12],[12,H-12-dh],[W-12-dw,H-12-dh]]
+  const rx=W/2-dw/2-18,ry=H/2-dh/2-16;
+  const pos=sm?[[12,12],[W-12-dw,12],[12,H-12-dh],[W-12-dw,H-12-dh]]
     :[[cx-rx,cy-ry],[cx+rx,cy-ry],[cx+rx,cy],[cx+rx,cy+ry],[cx-rx,cy+ry],[cx-rx,cy]].map(([x,y])=>[x-dw/2,y-dh/2]);
-  const dims=sm?[DIMS[0],DIMS[1],DIMS[2],DIMS[4]]:DIMS;
-  const css=getComputedStyle(document.documentElement);
-  let o=`<defs><filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".15"/></filter></defs>`;
-  dims.forEach((d,i)=>{const [x,y]=pos[i];o+=`<line x1="${cx}" y1="${cy}" x2="${x+dw/2}" y2="${y+dh/2}" stroke="var(--co)" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>`});
-  dims.forEach((d,i)=>{const [x,y]=pos[i];
-    o+=`<g filter="url(#sh)"><rect x="${x}" y="${y}" width="${dw}" height="${dh}" rx="8" fill="var(--card)" stroke="var(--line)"/></g>
-    <rect x="${x}" y="${y}" width="${dw}" height="${sm?20:24}" rx="8" fill="var(--ink)"/><rect x="${x}" y="${y+(sm?12:16)}" width="${dw}" height="8" fill="var(--ink)"/>
-    <text x="${x+10}" y="${y+(sm?14:17)}" fill="var(--bg)" font-family="Space Grotesk, Inter, sans-serif" font-weight="600" font-size="${sm?12:14}">${d[0]}</text>
+  const dims=sm?[DIMS[0],DIMS[1],DIMS[4],DIMS[5]]:DIMS;
+  let o=`<defs><filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".14"/></filter></defs>`;
+  dims.forEach((d,i)=>{const [x,y]=pos[i];o+=`<line x1="${cx}" y1="${cy}" x2="${x+dw/2}" y2="${y+dh/2}" stroke="${d[3]}" stroke-width="2.5" stroke-dasharray="6 5" opacity=".7"/>`});
+  dims.forEach((d,i)=>{const [x,y]=pos[i],hh=sm?20:24;
+    o+=`<g filter="url(#sh)"><rect x="${x}" y="${y}" width="${dw}" height="${dh}" rx="9" fill="var(--card)" stroke="var(--line)"/></g>
+    <path d="M${x} ${y+hh}V${y+9}a9 9 0 0 1 9-9H${x+dw-9}a9 9 0 0 1 9 9V${y+hh}Z" fill="${d[3]}"/>
+    <text x="${x+10}" y="${y+(sm?14:17)}" fill="#fff" font-family="${F}" font-weight="600" font-size="${sm?12:14}">${d[0]}</text>
     <text x="${x+10}" y="${y+(sm?37:44)}" fill="var(--ink)" font-size="${sm?12:13}">${d[1]}</text>
     ${sm?'':`<text x="${x+10}" y="${y+57}" fill="var(--mute)" font-size="12">${d[2]}</text>`}`});
   const fx=cx-fw/2,fy=cy-fh/2;
-  o+=`<g filter="url(#sh)"><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="10" fill="var(--card)" stroke="var(--co)" stroke-width="2"/></g>
-  <rect x="${fx}" y="${fy}" width="${fw}" height="28" rx="10" fill="var(--co)"/><rect x="${fx}" y="${fy+18}" width="${fw}" height="10" fill="var(--co)"/>
-  <text x="${fx+12}" y="${fy+19}" fill="#fff" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="${sm?13:15}">fact_namrata</text>`;
-  const rows=FACT,rh=(fh-36)/rows.length;
-  rows.forEach(([k,v],i)=>{const y=fy+36+rh*i+rh*0.62;
-    o+=`<text x="${fx+12}" y="${y}" fill="var(--mute)" font-size="${sm?11:13}">${k}</text><text x="${fx+fw-12}" y="${y}" text-anchor="end" fill="var(--ink)" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="${sm?13:15}">${v}</text>`});
+  o+=`<g filter="url(#sh)"><rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" rx="12" fill="var(--card)" stroke="#1d1a4f" stroke-width="2"/></g>
+  <path d="M${fx} ${fy+30}V${fy+12}a12 12 0 0 1 12-12H${fx+fw-12}a12 12 0 0 1 12 12V${fy+30}Z" fill="#1d1a4f"/>
+  <text x="${fx+12}" y="${fy+20}" fill="#fff" font-family="${F}" font-weight="700" font-size="${sm?13:15}">fact_namrata</text>`;
+  const rh=(fh-36)/FACT.length,fc=['var(--teal-t)','var(--coral-t)','var(--amber-t)','var(--violet-t)'];
+  FACT.forEach(([k,v],i)=>{const y=fy+36+rh*i+rh*.62;
+    o+=`<text x="${fx+12}" y="${y}" fill="var(--mute)" font-size="${sm?11:13}">${k}</text><text x="${fx+fw-12}" y="${y}" text-anchor="end" fill="${fc[i]}" font-family="${F}" font-weight="700" font-size="${sm?13:15}">${v}</text>`});
   svg.innerHTML=o;
 };
 const ro=new ResizeObserver(draw);ro.observe(fig);
